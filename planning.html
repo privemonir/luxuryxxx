@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LuxuryX — Start Planning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Josefin+Sans:wght@100;200;300;400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --color-void: #06060A;
+      --color-obsidian: #0D0D10;
+      --color-graphite: #1C1C21;
+      --color-ash: #888898;
+      --color-chalk: #E8E8EE;
+      --color-white: #F5F5FA;
+      --font-bradford: 'Cormorant Garamond', Georgia, serif;
+      --font-visueltpro: 'Josefin Sans', ui-sans-serif, system-ui, sans-serif;
+      --radius-cards: 12px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--color-void);
+      color: var(--color-chalk);
+      font-family: var(--font-visueltpro);
+      font-weight: 200;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* NAV */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 48px;
+      background: linear-gradient(to bottom, rgba(6,6,10,0.95) 0%, transparent 100%);
+      backdrop-filter: blur(8px);
+    }
+    .nav-logo { text-decoration: none; }
+    .nav-brand-luxury {
+      font-family: var(--font-bradford);
+      font-weight: 400;
+      font-size: 15px;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--color-chalk);
+    }
+    .nav-brand-x {
+      font-family: var(--font-bradford);
+      font-weight: 300;
+      font-size: 15px;
+      letter-spacing: 0.10em;
+      color: var(--color-chalk);
+      margin-left: 2px;
+    }
+    .nav-back {
+      font-family: var(--font-visueltpro);
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-ash);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-back:hover { color: var(--color-chalk); }
+
+    /* LAYOUT */
+    .page-wrap {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    /* LEFT PANEL */
+    .panel-left {
+      position: relative;
+      background: linear-gradient(160deg, #0a0a12 0%, #12121e 50%, #0a0a10 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 120px 64px 80px;
+      overflow: hidden;
+    }
+    .panel-left::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 20% 80%, rgba(255,255,255,0.04) 0%, transparent 60%);
+    }
+    .panel-eyebrow {
+      font-family: var(--font-visueltpro);
+      font-size: 11px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--color-ash);
+      margin-bottom: 20px;
+      position: relative;
+    }
+    .panel-title {
+      font-family: var(--font-bradford);
+      font-weight: 300;
+      font-size: clamp(40px, 5vw, 72px);
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      color: var(--color-white);
+      font-style: italic;
+      margin-bottom: 28px;
+      position: relative;
+    }
+    .panel-desc {
+      font-family: var(--font-visueltpro);
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--color-ash);
+      max-width: 360px;
+      position: relative;
+      margin-bottom: 48px;
+    }
+    .trust-row {
+      display: flex;
+      gap: 40px;
+      position: relative;
+    }
+    .trust-item {}
+    .trust-number {
+      font-family: var(--font-bradford);
+      font-size: 32px;
+      font-weight: 400;
+      color: var(--color-white);
+      font-style: italic;
+    }
+    .trust-label {
+      font-family: var(--font-visueltpro);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-ash);
+      margin-top: 4px;
+    }
+
+    /* RIGHT PANEL — FORM */
+    .panel-right {
+      background: var(--color-obsidian);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 120px 64px 80px;
+      border-left: 1px solid rgba(255,255,255,0.06);
+    }
+    .form-wrap { width: 100%; max-width: 440px; }
+    .form-heading {
+      font-family: var(--font-bradford);
+      font-weight: 400;
+      font-size: 28px;
+      font-style: italic;
+      color: var(--color-white);
+      margin-bottom: 40px;
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+    }
+    .form-label {
+      display: block;
+      font-family: var(--font-visueltpro);
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--color-ash);
+      margin-bottom: 10px;
+    }
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-family: var(--font-visueltpro);
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--color-chalk);
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.06);
+    }
+    .form-input::placeholder,
+    .form-textarea::placeholder { color: rgba(255,255,255,0.2); }
+    .form-select option { background: #111114; color: var(--color-chalk); }
+    .form-textarea { resize: none; height: 110px; }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-divider {
+      border: none;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      margin: 32px 0;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 16px;
+      border-radius: 100px;
+      background: var(--color-white);
+      color: var(--color-void);
+      font-family: var(--font-visueltpro);
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 400;
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.2s;
+      margin-top: 8px;
+    }
+    .btn-submit:hover { opacity: 0.88; }
+
+    .form-note {
+      text-align: center;
+      font-size: 11px;
+      color: var(--color-ash);
+      letter-spacing: 0.08em;
+      margin-top: 20px;
+      line-height: 1.6;
+    }
+
+    /* SUCCESS STATE */
+    .success-screen {
+      display: none;
+      text-align: center;
+      padding: 40px 0;
+    }
+    .success-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 28px;
+    }
+    .success-title {
+      font-family: var(--font-bradford);
+      font-size: 32px;
+      font-style: italic;
+      color: var(--color-white);
+      margin-bottom: 16px;
+    }
+    .success-desc {
+      font-size: 13px;
+      color: var(--color-ash);
+      line-height: 1.7;
+      margin-bottom: 36px;
+    }
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      border-radius: 100px;
+      font-family: var(--font-visueltpro);
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      font-weight: 300;
+      border: 1px solid rgba(255,255,255,0.2);
+      color: var(--color-chalk);
+      cursor: pointer;
+      background: transparent;
+      transition: all 0.25s;
+    }
+    .btn-back:hover { border-color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.04); }
+
+    @media (max-width: 768px) {
+      .page-wrap { grid-template-columns: 1fr; }
+      .panel-left { padding: 100px 32px 48px; min-height: 50vh; }
+      .panel-right { padding: 48px 32px 64px; }
+      .nav { padding: 20px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <a href="sequel.html" class="nav-logo">
+      <span class="nav-brand-luxury">LUXURY</span><span class="nav-brand-x">X</span>
+    </a>
+    <a href="sequel.html" class="nav-back">← Back to home</a>
+  </nav>
+
+  <div class="page-wrap">
+
+    <!-- LEFT: brand panel -->
+    <div class="panel-left">
+      <p class="panel-eyebrow">Bespoke travel</p>
+      <h1 class="panel-title">Your journey<br>begins here.</h1>
+      <p class="panel-desc">Tell us your vision. Our concierge team crafts every detail — from private villas to chartered yachts — so you arrive to perfection.</p>
+      <div class="trust-row">
+        <div class="trust-item">
+          <div class="trust-number">48h</div>
+          <div class="trust-label">Response time</div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-number">200+</div>
+          <div class="trust-label">Destinations</div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-number">24/7</div>
+          <div class="trust-label">Concierge</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: form panel -->
+    <div class="panel-right">
+      <div class="form-wrap">
+
+        <div id="formView">
+          <p class="form-heading">Tell us about your trip</p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">First name</label>
+              <input class="form-input" type="text" placeholder="James" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Last name</label>
+              <input class="form-input" type="text" placeholder="Ashford" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Email address</label>
+            <input class="form-input" type="email" placeholder="james@example.com" />
+          </div>
+
+          <hr class="form-divider" />
+
+          <div class="form-group">
+            <label class="form-label">Destination</label>
+            <select class="form-select">
+              <option value="">Select a destination…</option>
+              <option>Amalfi Coast, Italy</option>
+              <option>Dubai, UAE</option>
+              <option>Santorini, Greece</option>
+              <option>St. Barts, Caribbean</option>
+              <option>Maldives</option>
+              <option>Saint-Tropez, France</option>
+              <option>Other / Suggest one</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Arrival</label>
+              <input class="form-input" type="date" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Departure</label>
+              <input class="form-input" type="date" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Experience type</label>
+            <select class="form-select">
+              <option value="">Select type…</option>
+              <option>Private Villa</option>
+              <option>Superyacht Charter</option>
+              <option>Island Retreat</option>
+              <option>City Penthouse</option>
+              <option>Full Bespoke Journey</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Your vision (optional)</label>
+            <textarea class="form-textarea" placeholder="Describe your ideal experience…"></textarea>
+          </div>
+
+          <button class="btn-submit" id="submitBtn">Request your experience →</button>
+          <p class="form-note">No commitment required. A personal concierge will reach out within 48 hours.</p>
+        </div>
+
+        <!-- SUCCESS -->
+        <div class="success-screen" id="successView">
+          <div class="success-icon">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+              <polyline points="4,11 9,16 18,6" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h2 class="success-title">Request received.</h2>
+          <p class="success-desc">Your personal concierge will reach out within 48 hours to begin crafting your experience.</p>
+          <a href="sequel.html" class="btn-back">← Return to LuxuryX</a>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    document.getElementById('submitBtn').addEventListener('click', function() {
+      document.getElementById('formView').style.display = 'none';
+      document.getElementById('successView').style.display = 'block';
+    });
+  </script>
+</body>
+</html>
